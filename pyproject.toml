@@ -38,6 +38,7 @@ hub = ["huggingface-hub>=0.27"]
 video = ["av>=13.0"]
 audio = ["soundfile>=0.12"]
 all = ["anya[litert,onnx,coreml,hub,video,audio]"]
+dev = ["anya[all]"]   # the notebook tests need every runtime
 
 [project.scripts]
 anya = "anya.tools:main"
@@ -46,11 +47,9 @@ anya = "anya.tools:main"
 Repository = "https://github.com/vedicreader/anya"
 Documentation = "https://vedicreader.github.io/anya/"
 
-[project.entry-points.nbdev]
+
+[project.entry-points.fastship]
 anya = "anya._modidx:d"
-
-[tool.nbdev]
-
 [tool.hatch.build.targets.wheel]
 packages = ["anya"]
 
@@ -60,10 +59,20 @@ include = ["/anya", "/README.md", "/pyproject.toml"]
 [tool.hatch.version]
 path = "anya/__init__.py"
 
+[tool.fastship]
+ship-path = "nbs"
+branch = "claude/anya-ml-tools-65pa0e"
+math = "dollars"
+title = "anya"
+site-url = "https://vedicreader.github.io/anya"
+description = "machine learning models as tools: load a classifier, detector or segmenter and run it over a folder"
+open-graph = true
+twitter-card = true
+toc = true
 [dependency-groups]
 dev = [
     "anya[all]",
-    "nbdev>=3.1.0",
+    "fastship>=0.1.56",
     "notebook>=7.6.0",
     "ipykernel>=7.3.0",
     "pyskills>=0.0.21",
