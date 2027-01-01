@@ -61,6 +61,7 @@ path = "anya/__init__.py"
 
 [tool.fastship]
 ship-path = "nbs"
+branch = "claude/anya-ml-tools-65pa0e"
 math = "dollars"
 title = "anya"
 site-url = "https://vedicreader.github.io/anya"
